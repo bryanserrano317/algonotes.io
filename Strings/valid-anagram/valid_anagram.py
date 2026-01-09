@@ -23,8 +23,27 @@ class Solution:
         
         return anagram
 
+# Solution 2: ASCII + Counting Sort (-ish)
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+        
+        freq = [0] * 26
+        
+        for ch in s:
+            freq[ord(ch) - ord('a')] += 1
+        
+        for ch in t:
+            freq[ord(ch) - ord('a')] -= 1
+        
+        for c in freq:
+            if c != 0:
+                return False
+        return True
 
-# Solution 2: Handling cases, accents, spaces)
+
+# Bonus: Handling cases, accents, spaces)
 
 from collections import Counter
 import unicodedata
